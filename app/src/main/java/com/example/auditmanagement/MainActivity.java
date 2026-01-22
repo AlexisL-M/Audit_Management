@@ -56,19 +56,19 @@ public class MainActivity extends AppCompatActivity {
     private void ajouterVisite() {
         String[] villes = {"Paris", "Lyon", "Marseille", "Bordeaux", "Lille", "Nantes"};
         String[] types = {"Server Room", "Data Center", "Office Hub", "Warehouse", "Bunker"};
-        String  alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
         String ville = villes[(int)(Math.random()*villes.length)];
         String type = types[(int)(Math.random()*types.length)];
 
-        int id = (int)(Math.random()*900 + 100);
+        String id = (int)(Math.random()*900 + 100) +"";
         int day = (int)(Math.random()*30 + 1);
         int mouths = (int)(Math.random()*11 + 1);
         int years = (int)(Math.random()*2025 + 3);
         String date = day + "/" + mouths + "/" + years;
 
-        // Le nom complet sera un mélange (ex: "Bunker C")
-        String lettre = (int)Math.random().choice(alphabet);
+        String lettre = alphabet.charAt((int)(Math.random()*alphabet.length())) + "";
+        lettre = lettre.toUpperCase();
         String nomSite = type + " " + lettre;
 
         Visite nouvelleVisite = new Visite(nomSite, ville, id, date);
@@ -85,9 +85,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void initList() {
         maListe = new ArrayList<>();
-        maListe.add(new Visite("Server Room A", "Paris", "001", "15/01/2024", "À faire"));
-        maListe.add(new Visite("Data Center B", "Lyon", "002", "14/01/2024", "En cours"));
-        maListe.add(new Visite("Office Hub C", "Marseille", "003", "12/01/2024", "Terminé"));
+        maListe.add(new Visite("Server Room A", "Paris", "001", "15/01/2024"));
+        maListe.add(new Visite("Data Center B", "Lyon", "002", "14/01/2024"));
+        maListe.add(new Visite("Office Hub C", "Marseille", "003", "12/01/2024"));
     }
 
     private void setupNavigationSpinner() {
