@@ -53,6 +53,7 @@
             android:textColor="#0077CC" />
     </LinearLayout>
 
+
     <Button
         android:id="@+id/btnDemarrer"
         android:layout_width="match_parent"
@@ -61,5 +62,4 @@
         android:text="DÉMARRER L'AUDIT"
         android:backgroundTint="#28A745"
         android:textColor="@android:color/white" />
-
 </LinearLayout>

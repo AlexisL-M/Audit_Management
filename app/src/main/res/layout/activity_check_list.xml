@@ -1,39 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
 
-    <LinearLayout
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="État général des lieux"
+        android:textStyle="bold"
+        android:textSize="16sp" />
+
+    <RadioGroup
+        android:id="@+id/groupEtatLieux"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
 
-        <TextView
+        <RadioButton
+            android:id="@+id/radioOK"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Formulaire d'Audit"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
+            android:text="OK" />
 
-        <EditText
-            android:id="@+id/etCommentaire"
-            android:layout_width="match_parent"
+        <RadioButton
+            android:id="@+id/radioNOK"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:hint="Entrez vos observations ici..."
-            android:lines="4"
-            android:gravity="top"
-            android:background="@android:drawable/edit_text"
-            android:padding="10dp" />
+            android:text="NOK" />
 
-        <Button
-            android:id="@+id/btnValiderAudit"
-            android:layout_width="match_parent"
+        <RadioButton
+            android:id="@+id/radioARevoir"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="VALIDER L'AUDIT"
-            android:layout_marginTop="30dp"
-            android:backgroundTint="#0077CC" />
+            android:text="À revoir" />
+    </RadioGroup>
 
-    </LinearLayout>
-</ScrollView>
+    <EditText
+        android:id="@+id/editCommentaire"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Commentaire"
+        android:layout_marginTop="15dp" />
+
+    <Button
+        android:id="@+id/btnValiderAudit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Valider l'audit"
+        android:layout_marginTop="30dp" />
+
+</LinearLayout>
