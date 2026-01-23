@@ -20,9 +20,9 @@ public class CheckListActivity extends AppCompatActivity {
         btnValider.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Petit message de succès
+                // Message de confirmation d'enregistrement d'audit
                 Toast.makeText(CheckListActivity.this, "Audit enregistré !", Toast.LENGTH_SHORT).show();
-                // On revient à la page précédente
+                // Revenir à la page précédente
                 finish();
             }
         });
