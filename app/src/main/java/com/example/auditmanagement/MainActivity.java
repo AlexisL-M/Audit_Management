@@ -1,15 +1,13 @@
 package com.example.auditmanagement;
 
 import android.os.Bundle;
-import android.text.Editable; // Import pour TextWatcher
-import android.text.TextWatcher; // Import pour TextWatcher
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.EditText; // C'est un EditText maintenant
+import android.widget.EditText;
 import android.widget.Spinner;
-import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -27,51 +25,50 @@ public class MainActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private VisiteAdapter adapter;
-    private List<Visite> maListe = new ArrayList<>();
-
-    // NOUVEAU : On déclare l'EditText
     private EditText searchBar;
+    private Spinner spinnerFilter; // Je le déclare ici pour y accéder partout
+
+    // IMPORTANT : Deux listes distinctes
+    private List<Visite> maListeComplete = new ArrayList<>(); // La base de données
+    private List<Visite> listeAffichee = new ArrayList<>();   // Ce qu'on voit à l'écran
+
+    // On garde en mémoire le tri actuel (0=Date, 1=Ville, 2=ID)
+    private int triActuel = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // 1. Initialiser les données
         initList();
 
-        // Configurer le RecyclerView
+        // 2. Configurer le RecyclerView avec la liste AFFICHEE
         recyclerView = findViewById(R.id.recyclerViewVisits);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new VisiteAdapter(maListe);
+
+        // On donne listeAffichee à l'adapter. Comme c'est un objet (référence),
+        // si on modifie son contenu ici, l'adapter le verra !
+        adapter = new VisiteAdapter(listeAffichee);
         recyclerView.setAdapter(adapter);
 
         setupNavigationSpinner();
         setupFilterSpinner();
 
-        // --- GESTION DE LA RECHERCHE (EditText) ---
+        // 3. Gestion de la Recherche
         searchBar = findViewById(R.id.searchBar);
-
-        // On ajoute un "Watcher" qui surveille chaque lettre tapée
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                // On ne fait rien avant
-            }
-
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // On ne fait rien pendant
-            }
-
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override
             public void afterTextChanged(Editable s) {
-                // C'est ici que ça se passe : quand le texte a changé
-                filterList(s.toString());
+                filtrerEtTrier(s.toString()); // On lance le filtre + le tri
             }
         });
 
-
-        // Configurer le bouton FAB
+        // 4. Gestion du bouton Ajouter
         FloatingActionButton fab = findViewById(R.id.fab);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -81,31 +78,61 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // --- LA MÉTHODE DE FILTRAGE ---
-    private void filterList(String text) {
-        List<Visite> listeFiltree = new ArrayList<>();
+    // --- LE COEUR DU SYSTÈME : FILTRE + TRI ---
+    // Cette méthode fait tout en même temps pour éviter les bugs
+    private void filtrerEtTrier(String texteRecherche) {
 
-        // On parcourt toute la liste
-        for (Visite visite : maListe) {
-            // C'est ici qu'on filtre par ID (getSiteId)
-            // .toLowerCase() permet de trouver même si on tape en minuscules
-            if (visite.getSiteId().toLowerCase().contains(text.toLowerCase())) {
-                listeFiltree.add(visite);
+        // 1. On vide la liste affichée (l'écran devient blanc virtuellement)
+        listeAffichee.clear();
+
+        // 2. On remplit avec les éléments qui correspondent à la recherche
+        if (texteRecherche.isEmpty()) {
+            listeAffichee.addAll(maListeComplete);
+        } else {
+            for (Visite v : maListeComplete) {
+                if (v.getSiteId().toLowerCase().contains(texteRecherche.toLowerCase())) {
+                    listeAffichee.add(v);
+                }
             }
         }
 
-        if (listeFiltree.isEmpty()) {
-            // Optionnel : un petit message si rien n'est trouvé
-            // Toast.makeText(this, "Aucun ID trouvé", Toast.LENGTH_SHORT).show();
-        }
+        // 3. MAINTENANT, on applique le tri sur cette liste filtrée !
+        appliquerLeTri();
 
-        // On envoie la liste filtrée à l'adaptateur
-        adapter.setFilteredList(listeFiltree);
+        // 4. On dit à l'adapter que le contenu de la liste a changé
+        adapter.notifyDataSetChanged();
     }
 
-    // --- TES AUTRES MÉTHODES RESTENT INCHANGÉES ---
+    private void appliquerLeTri() {
+        if (triActuel == 0) { // DATE
+            Collections.sort(listeAffichee, new Comparator<Visite>() {
+                SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
+                @Override
+                public int compare(Visite v1, Visite v2) {
+                    try {
+                        return format.parse(v1.getDate()).compareTo(format.parse(v2.getDate()));
+                    } catch (ParseException e) { return 0; }
+                }
+            });
+        } else if (triActuel == 1) { // VILLE
+            Collections.sort(listeAffichee, new Comparator<Visite>() {
+                @Override
+                public int compare(Visite v1, Visite v2) {
+                    return v1.getVille().compareTo(v2.getVille());
+                }
+            });
+        } else if (triActuel == 2) { // ID
+            Collections.sort(listeAffichee, new Comparator<Visite>() {
+                @Override
+                public int compare(Visite v1, Visite v2) {
+                    return v1.getSiteId().compareTo(v2.getSiteId());
+                }
+            });
+        }
+    }
 
     private void ajouterVisite() {
+        // Génération aléatoire
         String[] villes = {"Paris", "Lyon", "Marseille", "Bordeaux", "Lille", "Nantes"};
         String[] types = {"Server Room", "Data Center", "Office Hub", "Warehouse", "Bunker"};
         String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -120,32 +147,26 @@ public class MainActivity extends AppCompatActivity {
         String lettre = alphabet.charAt((int)(Math.random()*alphabet.length())) + "";
         String nomSite = type + " " + lettre;
 
-        maListe.add(new Visite(nomSite, ville, id, date));
+        // 1. Ajouter à la Base de données
+        maListeComplete.add(new Visite(nomSite, ville, id, date));
 
-        // IMPORTANT : Quand on ajoute, on rafraichit la liste complète et on vide la recherche
-        adapter.setFilteredList(maListe);
-        searchBar.setText(""); // On vide la barre de recherche
+        // 2. Relancer le système de filtre (qui va inclure le nouveau si l'ID match)
+        String texteActuel = searchBar.getText().toString();
+        filtrerEtTrier(texteActuel);
     }
 
     private void initList() {
-        maListe.add(new Visite("Server Room A", "Paris", "001", "15/01/2024"));
-        maListe.add(new Visite("Data Center B", "Lyon", "002", "14/01/2024"));
-        maListe.add(new Visite("Office Hub C", "Marseille", "003", "12/01/2024"));
-    }
+        maListeComplete.add(new Visite("Server Room A", "Paris", "001", "15/01/2024"));
+        maListeComplete.add(new Visite("Data Center B", "Lyon", "002", "14/01/2024"));
+        maListeComplete.add(new Visite("Office Hub C", "Marseille", "003", "12/01/2024"));
 
-    // ... (Garde tes méthodes setupNavigationSpinner et setupFilterSpinner ici, je ne les recopie pas pour ne pas faire trop long, elles ne changent pas)
-    private void setupNavigationSpinner() {
-        Spinner spinnerNav = findViewById(R.id.spinnerNav);
-        String[] pages = {"Mes Visites", "Mes Rapports"};
-        ArrayAdapter<String> adapterNav = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, pages);
-        adapterNav.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerNav.setAdapter(adapterNav);
+        // Au démarrage, la liste affichée est une copie complète
+        listeAffichee.addAll(maListeComplete);
     }
 
     private void setupFilterSpinner() {
-        Spinner spinnerFilter = findViewById(R.id.spinnerFilter);
+        spinnerFilter = findViewById(R.id.spinnerFilter);
         String[] options = {"Trier par Date", "Trier par Ville", "Trier par ID"};
-
         ArrayAdapter<String> adapterFilter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, options);
         adapterFilter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerFilter.setAdapter(adapterFilter);
@@ -153,37 +174,23 @@ public class MainActivity extends AppCompatActivity {
         spinnerFilter.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (position == 0) {
-                    Collections.sort(maListe, new Comparator<Visite>() {
-                        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
-                        @Override
-                        public int compare(Visite v1, Visite v2) {
-                            try {
-                                Date date1 = format.parse(v1.getDate());
-                                Date date2 = format.parse(v2.getDate());
-                                return date1.compareTo(date2);
-                            } catch (ParseException e) { return 0; }
-                        }
-                    });
-                } else if (position == 1) {
-                    Collections.sort(maListe, new Comparator<Visite>() {
-                        @Override
-                        public int compare(Visite v1, Visite v2) {
-                            return v1.getVille().compareTo(v2.getVille());
-                        }
-                    });
-                } else if (position == 2) {
-                    Collections.sort(maListe, new Comparator<Visite>() {
-                        @Override
-                        public int compare(Visite v1, Visite v2) {
-                            return v1.getSiteId().compareTo(v2.getSiteId());
-                        }
-                    });
-                }
-                adapter.notifyDataSetChanged();
+                // On met à jour la variable globale
+                triActuel = position;
+                // On relance le processus (qui va prendre en compte la recherche EN PLUS du tri)
+                filtrerEtTrier(searchBar.getText().toString());
             }
+
             @Override
             public void onNothingSelected(AdapterView<?> parent) {}
         });
+    }
+
+    // Le menu navigation (inchangé)
+    private void setupNavigationSpinner() {
+        Spinner spinnerNav = findViewById(R.id.spinnerNav);
+        String[] pages = {"Mes Visites", "Mes Rapports"};
+        ArrayAdapter<String> adapterNav = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, pages);
+        adapterNav.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerNav.setAdapter(adapterNav);
     }
 }
