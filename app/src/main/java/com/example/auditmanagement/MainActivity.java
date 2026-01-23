@@ -12,6 +12,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.io.*;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -30,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        initList();
+        initList(); //on rempli la liste démo
         recyclerView = findViewById(R.id.recyclerViewVisits);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
@@ -61,6 +62,32 @@ public class MainActivity extends AppCompatActivity {
                 ajouterVisite();
             }
         });
+    }
+    private void saveData() {
+        try {
+            FileOutputStream fos = openFileOutput("visites.dat", MODE_PRIVATE);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(maListeComplete);
+            oos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    private void chargeData() {
+        try {
+            FileInputStream fis = openFileInput("visites.dat");
+            ObjectInputStream ois = new ObjectInputStream(fis);
+            maListeComplete = (ArrayList<Visite>) ois.readObject();
+            ois.close();
+        } catch (Exception e) {
+            maListeComplete = new ArrayList<>();
+            e.printStackTrace();
+        }
+        // Si la liste est vide au démarage, on met les données de démo
+        if (maListeComplete.isEmpty()) {
+            initList();
+            saveData();
+        }
     }
 
     // Méthode pour filtrer
