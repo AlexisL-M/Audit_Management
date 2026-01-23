@@ -19,7 +19,7 @@ public class VisiteAdapter extends RecyclerView.Adapter<VisiteAdapter.VisiteView
     @NonNull
     @Override
     public VisiteViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Charge le fichier XML (design d'une ligne)
+        // Charge le fichier XML
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_visit, parent, false);
         return new VisiteViewHolder(view);
     }
@@ -44,13 +44,12 @@ public class VisiteAdapter extends RecyclerView.Adapter<VisiteAdapter.VisiteView
     }
 
     public static class VisiteViewHolder extends RecyclerView.ViewHolder {
-        TextView tvSiteName, tvDate; // J'ai retiré tvStatus
+        TextView tvSiteName, tvDate;
 
         public VisiteViewHolder(@NonNull View itemView) {
             super(itemView);
             tvSiteName = itemView.findViewById(R.id.tvSiteName);
             tvDate = itemView.findViewById(R.id.tvDate);
-            // J'ai retiré la ligne tvStatus ici aussi
         }
     }
 }

@@ -4,58 +4,43 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.EditText;
-import android.widget.Spinner;
+import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+
 
 public class MainActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private VisiteAdapter adapter;
     private EditText searchBar;
-    private Spinner spinnerFilter; // Je le déclare ici pour y accéder partout
+    private Spinner spinnerFilter;
 
-    // IMPORTANT : Deux listes distinctes
     private List<Visite> maListeComplete = new ArrayList<>(); // La base de données
     private List<Visite> listeAffichee = new ArrayList<>();   // Ce qu'on voit à l'écran
 
-    // On garde en mémoire le tri actuel (0=Date, 1=Ville, 2=ID)
     private int triActuel = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        // 1. Initialiser les données
         initList();
-
-        // 2. Configurer le RecyclerView avec la liste AFFICHEE
         recyclerView = findViewById(R.id.recyclerViewVisits);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // On donne listeAffichee à l'adapter. Comme c'est un objet (référence),
-        // si on modifie son contenu ici, l'adapter le verra !
         adapter = new VisiteAdapter(listeAffichee);
         recyclerView.setAdapter(adapter);
 
         setupNavigationSpinner();
         setupFilterSpinner();
 
-        // 3. Gestion de la Recherche
+        // Gestion de la barre de recherche
         searchBar = findViewById(R.id.searchBar);
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override
@@ -68,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 4. Gestion du bouton Ajouter
+        // Gestion du bouton ajouter
         FloatingActionButton fab = findViewById(R.id.fab);
         fab.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -78,14 +63,11 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // --- LE COEUR DU SYSTÈME : FILTRE + TRI ---
-    // Cette méthode fait tout en même temps pour éviter les bugs
+    // Méthode pour filtrer
     private void filtrerEtTrier(String texteRecherche) {
 
-        // 1. On vide la liste affichée (l'écran devient blanc virtuellement)
         listeAffichee.clear();
 
-        // 2. On remplit avec les éléments qui correspondent à la recherche
         if (texteRecherche.isEmpty()) {
             listeAffichee.addAll(maListeComplete);
         } else {
@@ -96,10 +78,10 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // 3. MAINTENANT, on applique le tri sur cette liste filtrée !
+        // On met le tri en place
         appliquerLeTri();
 
-        // 4. On dit à l'adapter que le contenu de la liste a changé
+        // On adapte le visuel avec les modifs ajoutées
         adapter.notifyDataSetChanged();
     }
 
@@ -147,10 +129,8 @@ public class MainActivity extends AppCompatActivity {
         String lettre = alphabet.charAt((int)(Math.random()*alphabet.length())) + "";
         String nomSite = type + " " + lettre;
 
-        // 1. Ajouter à la Base de données
         maListeComplete.add(new Visite(nomSite, ville, id, date));
 
-        // 2. Relancer le système de filtre (qui va inclure le nouveau si l'ID match)
         String texteActuel = searchBar.getText().toString();
         filtrerEtTrier(texteActuel);
     }
@@ -160,7 +140,7 @@ public class MainActivity extends AppCompatActivity {
         maListeComplete.add(new Visite("Data Center B", "Lyon", "002", "14/01/2024"));
         maListeComplete.add(new Visite("Office Hub C", "Marseille", "003", "12/01/2024"));
 
-        // Au démarrage, la liste affichée est une copie complète
+        // Au début la liste affiché est une copie complète
         listeAffichee.addAll(maListeComplete);
     }
 
@@ -174,9 +154,9 @@ public class MainActivity extends AppCompatActivity {
         spinnerFilter.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                // On met à jour la variable globale
+                // On met à jour la variable
                 triActuel = position;
-                // On relance le processus (qui va prendre en compte la recherche EN PLUS du tri)
+                // On relance le processus
                 filtrerEtTrier(searchBar.getText().toString());
             }
 
@@ -185,7 +165,6 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // Le menu navigation (inchangé)
     private void setupNavigationSpinner() {
         Spinner spinnerNav = findViewById(R.id.spinnerNav);
         String[] pages = {"Mes Visites", "Mes Rapports"};
