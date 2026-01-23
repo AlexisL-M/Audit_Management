@@ -10,11 +10,10 @@ public class CheckListActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        // Vérifie bien que ton fichier XML s'appelle activity_check_list ou activity_checklist
+        super.onCreate(savedInstanceState;
         setContentView(R.layout.activity_check_list);
 
-        // On cherche le bouton qu'on va créer dans le XML juste après
+        // Recherche du bouton qu'on va créer dans le XML juste après
         Button btnValider = findViewById(R.id.btnValiderAudit);
 
         btnValider.setOnClickListener(new View.OnClickListener() {

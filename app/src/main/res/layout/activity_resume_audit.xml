@@ -53,6 +53,7 @@
             android:textColor="#0077CC" />
     </LinearLayout>
 
+
     <Button
         android:id="@+id/btnDemarrer"
         android:layout_width="match_parent"

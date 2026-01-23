@@ -18,7 +18,7 @@ public class ResumeAuditActivity extends AppCompatActivity {
         btnDemarrer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Ici on appelle ChecklistActivity (vérifie l'orthographe !)
+                // Appelle ChecklistActivity
                 Intent intent = new Intent(ResumeAuditActivity.this, CheckListActivity.class);
                 startActivity(intent);
             }
