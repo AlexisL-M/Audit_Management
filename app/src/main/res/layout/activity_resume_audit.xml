@@ -62,5 +62,4 @@
         android:text="DÉMARRER L'AUDIT"
         android:backgroundTint="#28A745"
         android:textColor="@android:color/white" />
-
 </LinearLayout>
