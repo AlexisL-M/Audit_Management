@@ -1,5 +1,6 @@
 package com.example.auditmanagement;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +20,6 @@ public class VisiteAdapter extends RecyclerView.Adapter<VisiteAdapter.VisiteView
     @NonNull
     @Override
     public VisiteViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Charge le fichier XML (design d'une ligne)
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_visit, parent, false);
         return new VisiteViewHolder(view);
     }
@@ -28,9 +28,21 @@ public class VisiteAdapter extends RecyclerView.Adapter<VisiteAdapter.VisiteView
     public void onBindViewHolder(@NonNull VisiteViewHolder holder, int position) {
         Visite visite = listeVisites.get(position);
 
-        // On affiche seulement le nom et la date
-        holder.tvSiteName.setText(visite.getNomComplet());
+        // On affiche l'ID et le nom du site
+        String texteAffichage = "[" + visite.getSiteId() + "] " + visite.getNomComplet();
+        holder.tvSiteName.setText(texteAffichage);
+
         holder.tvDate.setText("Date: " + visite.getDate());
+
+        // Quand on clique on arrive sur la page de détail de l'audit
+        holder.itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(v.getContext(), ResumeAuditActivity.class);
+                intent.putExtra("audit_selectionne", visite);
+                v.getContext().startActivity(intent);
+            }
+        });
     }
 
     @Override
@@ -38,19 +50,13 @@ public class VisiteAdapter extends RecyclerView.Adapter<VisiteAdapter.VisiteView
         return listeVisites.size();
     }
 
-    public void setFilteredList(List<Visite> filteredList) {
-        this.listeVisites = filteredList;
-        notifyDataSetChanged();
-    }
-
     public static class VisiteViewHolder extends RecyclerView.ViewHolder {
-        TextView tvSiteName, tvDate; // J'ai retiré tvStatus
+        TextView tvSiteName, tvDate;
 
         public VisiteViewHolder(@NonNull View itemView) {
             super(itemView);
             tvSiteName = itemView.findViewById(R.id.tvSiteName);
             tvDate = itemView.findViewById(R.id.tvDate);
-            // J'ai retiré la ligne tvStatus ici aussi
         }
     }
 }
