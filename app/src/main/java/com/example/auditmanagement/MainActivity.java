@@ -49,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
         setupNavigationSpinner();
         setupFilterSpinner();
 
-        // Barr de recherch
+        // Barre de recherche
         searchBar = findViewById(R.id.searchBar);
         searchBar.addTextChangedListener(new TextWatcher() {
             @Override
@@ -80,21 +80,19 @@ public class MainActivity extends AppCompatActivity {
         adapterNav.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerNav.setAdapter(adapterNav);
 
-        // IMPORTANT : On est sur la page Visites (Index 0)
+        //On vas sur la page viste par défaut donc index 0
         spinnerNav.setSelection(0);
 
         spinnerNav.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             boolean isFirstSelection = true;
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                // On ignore le premier déclenchement automatique au lancement
                 if (isFirstSelection) { isFirstSelection = false; return; }
 
-                // Si on sélectionne "Mes Rapports" (Index 1)
+                // Si on sélectionne "Mes Rapports" donc index 1
                 if (position == 1) {
                     Intent intent = new Intent(MainActivity.this, RapportActivity.class);
                     startActivity(intent);
-                    // Pas de finish() pour pouvoir revenir en arrière
                 }
             }
             @Override
@@ -125,15 +123,19 @@ public class MainActivity extends AppCompatActivity {
 
     private void filtrerEtTrier(String texteRecherche) {
         listeAffichee.clear();
-        if (texteRecherche.isEmpty()) {
-            listeAffichee.addAll(maListeComplete);
-        } else {
-            for (Visite v : maListeComplete) {
-                if (v.getSiteId().toLowerCase().contains(texteRecherche.toLowerCase())) {
-                    listeAffichee.add(v);
-                }
+
+        for (Visite v : maListeComplete) {
+            // Condition si le texte correspond à la recherche
+            boolean correspondRecherche = v.getSiteId().toLowerCase().contains(texteRecherche.toLowerCase());
+
+            // Condition si l'audit n'est pas terminé
+            boolean pasTermine = !v.isEstTermine(); // Le point d'exclamation veut dire "inverse"
+
+            if (correspondRecherche && pasTermine) {
+                listeAffichee.add(v);
             }
         }
+
         appliquerLeTri();
         adapter.notifyDataSetChanged();
     }
@@ -203,4 +205,6 @@ public class MainActivity extends AppCompatActivity {
         maListeComplete.add(new Visite("Data Center B", "Lyon", "002", "14/01/2024"));
         maListeComplete.add(new Visite("Office Hub C", "Marseille", "003", "12/01/2024"));
     }
+
+
 }

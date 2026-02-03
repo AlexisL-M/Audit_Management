@@ -11,7 +11,7 @@ public class DetailAuditActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_resume_audit);
 
-        //  On récupère les TextViews du XML)
+        //  On récupère les TextViews du XML
         TextView tvSite = findViewById(R.id.tvSite);
         TextView tvDate = findViewById(R.id.tvDate);
         TextView tvLieu = findViewById(R.id.tvLieu);

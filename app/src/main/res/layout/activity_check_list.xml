@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,28 +13,171 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Formulaire d'Audit"
-            android:textSize="22sp"
+            android:text="Checklist de Contrôle"
+            android:textSize="24sp"
             android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
+            android:textColor="#333333"
+            android:layout_marginBottom="24dp"
+            android:layout_gravity="center_horizontal"/>
 
-        <EditText
-            android:id="@+id/etCommentaire"
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1. État général &amp; Verrouillage armoire"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+        <RadioGroup
+            android:id="@+id/rg1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Entrez vos observations ici..."
-            android:lines="4"
-            android:gravity="top"
+            android:orientation="horizontal">
+            <RadioButton android:text="OK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="NOK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="N/A" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </RadioGroup>
+        <EditText
+            android:id="@+id/et1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Commentaire (Porte, serrure, propreté...)"
             android:background="@android:drawable/edit_text"
-            android:padding="10dp" />
+            android:padding="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2. Alimentation (PDU / Onduleur)"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+        <RadioGroup
+            android:id="@+id/rg2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:text="OK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="NOK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="N/A" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </RadioGroup>
+        <EditText
+            android:id="@+id/et2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Commentaire (Voyants, câbles alim...)"
+            android:background="@android:drawable/edit_text"
+            android:padding="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="3. Organisation du Brassage"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+        <RadioGroup
+            android:id="@+id/rg3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:text="OK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="NOK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="N/A" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </RadioGroup>
+        <EditText
+            android:id="@+id/et3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Commentaire (Câbles tendus, guides...)"
+            android:background="@android:drawable/edit_text"
+            android:padding="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="4. Équipements Actifs (Switch/Routeur)"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+        <RadioGroup
+            android:id="@+id/rg4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:text="OK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="NOK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="N/A" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </RadioGroup>
+        <EditText
+            android:id="@+id/et4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Commentaire (Voyants ports, erreurs...)"
+            android:background="@android:drawable/edit_text"
+            android:padding="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="5. Étiquetage &amp; Repérage"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+        <RadioGroup
+            android:id="@+id/rg5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:text="OK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="NOK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="N/A" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </RadioGroup>
+        <EditText
+            android:id="@+id/et5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Commentaire (Câbles identifiés ?)"
+            android:background="@android:drawable/edit_text"
+            android:padding="8dp"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="6. Ventilation &amp; Température"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+        <RadioGroup
+            android:id="@+id/rg6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:text="OK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="NOK" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <RadioButton android:text="N/A" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </RadioGroup>
+        <EditText
+            android:id="@+id/et6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Commentaire (Chaleur, bruit ventilateurs...)"
+            android:background="@android:drawable/edit_text"
+            android:padding="8dp"
+            android:layout_marginBottom="30dp"/>
 
         <Button
-            android:id="@+id/btnValiderAudit"
+            android:id="@+id/btnTerminer"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="VALIDER L'AUDIT"
-            android:layout_marginTop="30dp"
-            android:backgroundTint="#0077CC" />
+            android:layout_height="60dp"
+            android:text="TERMINER ET SAUVEGARDER"
+            android:textStyle="bold"
+            android:backgroundTint="#28A745"
+            android:textColor="#FFFFFF"/>
 
     </LinearLayout>
 </ScrollView>
